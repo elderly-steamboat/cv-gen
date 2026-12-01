@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Studio</title>
+<style>
+  :root { --accent:#004f90; --bg:#f5f6f8; --line:#d9dde3; --ok:#1a7f37; --bad:#c62828; --muted:#5f6b7a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:var(--bg); color:#1d2330; }
+  header { display:flex; align-items:center; gap:12px; padding:10px 16px; background:#fff; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 8px 0 0; color:var(--accent); }
+  select, button, textarea { font:inherit; }
+  select { padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  button { padding:7px 14px; border:1px solid var(--accent); background:var(--accent); color:#fff; border-radius:6px; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--accent); }
+  button:disabled { opacity:.5; cursor:wait; }
+  #status { margin-left:auto; color:var(--muted); font-size:13px; max-width:45%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  main { display:grid; grid-template-columns: 1fr 1fr; gap:12px; padding:12px; height:calc(100vh - 56px); }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:8px; display:flex; flex-direction:column; min-height:0; }
+  .panel h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0; padding:10px 12px; border-bottom:1px solid var(--line); display:flex; gap:8px; align-items:center; }
+  .panel h2 .tabs { margin-left:auto; display:flex; gap:4px; }
+  .tab { padding:4px 10px; font-size:12px; background:#fff; color:var(--accent); }
+  .tab.active { background:var(--accent); color:#fff; }
+  textarea#yaml { flex:1; border:0; padding:12px; font:12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; resize:none; outline:none; tab-size:2; }
+  #pdfview { flex:1; border:0; width:100%; }
+  .empty { flex:1; display:flex; align-items:center; justify-content:center; color:var(--muted); padding:24px; text-align:center; }
+  #atsPane { flex:1; overflow:auto; padding:14px; display:none; }
+  #drop { border:2px dashed var(--line); border-radius:8px; padding:18px; text-align:center; color:var(--muted); cursor:pointer; margin-bottom:12px; }
+  #drop.over { border-color:var(--accent); background:#eef4fb; color:var(--accent); }
+  #jd { width:100%; min-height:70px; border:1px solid var(--line); border-radius:6px; padding:8px; margin-bottom:10px; }
+  .row { display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap; }
+  .score { display:flex; align-items:baseline; gap:12px; margin:6px 0 10px; }
+  .score b { font-size:40px; color:var(--accent); }
+  .bar { height:8px; background:#e8ebef; border-radius:4px; overflow:hidden; margin:2px 0 8px; }
+  .bar span { display:block; height:100%; background:var(--accent); }
+  ul.checks { list-style:none; padding:0; margin:0 0 12px; }
+  ul.checks li { padding:3px 0; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); }
+  .tip { color:var(--muted); font-size:12.5px; margin-left:20px; display:block; }
+  .chips span { display:inline-block; padding:2px 8px; margin:2px; border-radius:10px; font-size:12px; }
+  .chips.hit span { background:#e6f4ea; color:var(--ok); }
+  .chips.miss span { background:#fdecea; color:var(--bad); }
+  .note { color:var(--muted); font-size:12px; margin-top:10px; }
+  pre.err { white-space:pre-wrap; background:#fdecea; color:var(--bad); padding:10px; border-radius:6px; margin:12px; font-size:12.5px; }
+  .validate { padding:8px 12px; font-size:12.5px; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>CV Studio</h1>
+  <select id="profile" title="Profile YAML in data/"></select>
+  <select id="style" title="PDF style">
+    <option value="serif">Short style (serif)</option>
+    <option value="blue">Detailed style (blue)</option>
+  </select>
+  <button id="saveBtn" class="secondary">Save YAML</button>
+  <button id="renderBtn">Save &amp; Render PDF</button>
+  <button id="atsBtn" class="secondary">Check ATS score</button>
+  <span id="status">Loading…</span>
+</header>
+<main>
+  <section class="panel">
+    <h2>YAML <span id="dirty" class="bad" style="display:none">● unsaved</span></h2>
+    <textarea id="yaml" spellcheck="false"></textarea>
+  </section>
+  <section class="panel">
+    <h2>
+      <span id="rightTitle">PDF preview</span>
+      <span class="tabs">
+        <button class="tab active" data-tab="pdf">PDF</button>
+        <button class="tab" data-tab="ats">ATS</button>
+      </span>
+    </h2>
+    <div id="pdfPane" style="flex:1; display:flex; flex-direction:column; min-height:0">
+      <div class="empty" id="pdfEmpty">Click <b>&nbsp;Save &amp; Render PDF&nbsp;</b> to see the PDF here.</div>
+      <iframe id="pdfview" style="display:none" title="PDF preview"></iframe>
+      <div id="validate" class="validate" style="display:none"></div>
+    </div>
+    <div id="atsPane">
+      <div id="drop">Drop any CV (PDF) here, or click to choose a file, to check its ATS score.<input id="file" type="file" accept="application/pdf" hidden></div>
+      <textarea id="jd" placeholder="Optional: paste a job description to score keywords against that job instead of the generic list."></textarea>
+      <div class="row">
+        <button id="atsProfileBtn" class="secondary">Check the rendered PDF of this profile</button>
+      </div>
+      <div id="atsResult"></div>
+    </div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+let current = null, dirty = false;
+
+function status(msg, bad) { $("status").textContent = msg; $("status").style.color = bad ? "var(--bad)" : ""; }
+function setDirty(v) { dirty = v; $("dirty").style.display = v ? "" : "none"; }
+function busy(on) { ["saveBtn","renderBtn","atsBtn","atsProfileBtn"].forEach(id => $(id).disabled = on); }
+async function api(url, opts = {}) {
+  const r = await fetch(url, opts);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.detail || r.statusText);
+  return body;
+}
+function showTab(t) {
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  $("pdfPane").style.display = t === "pdf" ? "flex" : "none";
+  $("atsPane").style.display = t === "ats" ? "block" : "none";
+  $("rightTitle").textContent = t === "pdf" ? "PDF preview" : "ATS check";
+}
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+async function loadProfiles() {
+  const list = await api("/api/profiles");
+  $("profile").innerHTML = list.map(p => `<option value="${p.name}" data-style="${p.style}">${p.name}</option>`).join("");
+  await loadYaml();
+}
+async function loadYaml() {
+  if (dirty && !confirm("Discard unsaved YAML changes?")) { $("profile").value = current; return; }
+  current = $("profile").value;
+  $("style").value = $("profile").selectedOptions[0].dataset.style;
+  const { content } = await api(`/api/yaml/${encodeURIComponent(current)}`);
+  $("yaml").value = content; setDirty(false);
+  status(`Loaded data/${current}`);
+}
+async function save() {
+  const r = await api(`/api/yaml/${encodeURIComponent(current)}`, {
+    method: "PUT", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ content: $("yaml").value }),
+  });
+  setDirty(false); status(`Saved (backup: ${r.backup})`);
+}
+async function render() {
+  busy(true); showTab("pdf");
+  try {
+    if (dirty) await save();
+    status("Rendering…");
+    const r = await api(`/api/render/${encodeURIComponent(current)}`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ style: $("style").value }),
+    });
+    $("pdfEmpty").style.display = "none";
+    $("pdfview").style.display = ""; $("pdfview").src = r.pdf;
+    const v = $("validate"); v.style.display = "";
+    v.innerHTML = `<b>${r.file}</b> · ${r.pages} page(s) · ${r.links} links · ` +
+      (r.problems.length ? `<span class="bad">${r.problems.length} issue(s):</span><br>` + r.problems.map(esc).join("<br>")
+                         : `<span class="ok">✓ validation clean</span>`);
+    status("Rendered " + r.file);
+  } catch (e) {
+    $("pdfEmpty").style.display = ""; $("pdfview").style.display = "none";
+    $("pdfEmpty").innerHTML = `<pre class="err">${esc(e.message)}</pre>`;
+    status("Render failed", true);
+  } finally { busy(false); }
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
+
+function showAts(r) {
+  const chips = (arr, cls) => `<div class="chips ${cls}">${arr.length ? arr.map(k => `<span>${esc(k)}</span>`).join("") : "<i>none</i>"}</div>`;
+  $("atsResult").innerHTML = `
+    <div><b>${esc(r.source)}</b></div>
+    <div class="score"><b>${r.score}</b><span>/ 100 estimated</span></div>
+    <div>Structure & parsing ${r.structure}%</div><div class="bar"><span style="width:${r.structure}%"></span></div>
+    <div>Keywords ${r.keywords_pct}% <span class="note">(${esc(r.keyword_mode)})</span></div><div class="bar"><span style="width:${r.keywords_pct}%"></span></div>
+    <p>${r.pages} page(s), ${r.words} words</p>
+    <ul class="checks">${r.checks.map(c => `<li class="${c.ok ? "ok" : "bad"}">${c.ok ? "✓" : "✗"} ${esc(c.label)}${c.tip ? `<span class="tip">${esc(c.tip)}</span>` : ""}</li>`).join("")}</ul>
+    <div><b>Missing keywords</b></div>${chips(r.missing, "miss")}
+    <div style="margin-top:8px"><b>Matched keywords</b></div>${chips(r.matched, "hit")}
+    <p class="note">This is a local estimate. Real ATS systems each score differently; nothing is uploaded anywhere.</p>`;
+}
+async function atsProfile() {
+  busy(true); showTab("ats");
+  try {
+    const fd = new FormData(); fd.append("job_description", $("jd").value);
+    showAts(await api(`/api/ats/profile/${encodeURIComponent(current)}`, { method: "POST", body: fd }));
+    status("ATS check done");
+  } catch (e) { $("atsResult").innerHTML = `<pre class="err">${esc(e.message)}</pre>`; status("ATS check failed", true); }
+  finally { busy(false); }
+}
+async function atsFile(file) {
+  if (!file) return;
+  busy(true); showTab("ats");
+  try {
+    const fd = new FormData(); fd.append("file", file); fd.append("job_description", $("jd").value);
+    showAts(await api("/api/ats/upload", { method: "POST", body: fd }));
+    status("ATS check done for " + file.name);
+  } catch (e) { $("atsResult").innerHTML = `<pre class="err">${esc(e.message)}</pre>`; status("ATS check failed", true); }
+  finally { busy(false); }
+}
+
+$("profile").onchange = loadYaml;
+$("yaml").oninput = () => setDirty(true);
+$("yaml").onkeydown = (e) => {
+  if (e.key === "Tab") { e.preventDefault(); const t = e.target, s = t.selectionStart;
+    t.value = t.value.slice(0, s) + "  " + t.value.slice(t.selectionEnd); t.selectionStart = t.selectionEnd = s + 2; setDirty(true); }
+  if ((e.metaKey || e.ctrlKey) && e.key === "s") { e.preventDefault(); save().catch(err => status(err.message, true)); }
+};
+$("saveBtn").onclick = () => save().catch(e => { alertBox(e.message); status("Save failed", true); });
+$("renderBtn").onclick = render;
+$("atsBtn").onclick = atsProfile;
+$("atsProfileBtn").onclick = atsProfile;
+const drop = $("drop");
+drop.onclick = () => $("file").click();
+$("file").onchange = (e) => atsFile(e.target.files[0]);
+["dragenter","dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", e => atsFile(e.dataTransfer.files[0]));
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("drop", e => { e.preventDefault(); if (e.dataTransfer.files[0]) atsFile(e.dataTransfer.files[0]); });
+window.onbeforeunload = () => dirty ? true : undefined;
+function alertBox(msg) { showTab("pdf"); $("pdfEmpty").style.display = ""; $("pdfview").style.display = "none"; $("pdfEmpty").innerHTML = `<pre class="err">${esc(msg)}</pre>`; }
+
+loadProfiles().catch(e => status(e.message, true));
+</script>
+</body>
+</html>

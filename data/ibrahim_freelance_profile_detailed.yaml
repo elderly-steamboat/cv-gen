@@ -1,0 +1,175 @@
+cv:
+  name: Md Ibrahim Hassan
+  location: "India · Open to remote & relocation, in India or abroad"
+  phone: "+91 8123371683"
+  title: Senior Software Engineer · iOS Build, Release & CI/CD
+  sections:
+    summary:
+      - "Senior software engineer with 10+ years building and shipping iOS and macOS apps, with hands-on work on the build and release side: Jenkins PR build and unit-test pipelines, Xcode Cloud, GitHub Actions, code signing and provisioning, TestFlight beta distribution, and Docker-based deployment to Azure. I built and maintained [Swiftify for Xcode](https://apps.apple.com/in/story/id1437719440), a Mac app featured by Apple, including its certificate expiry checks, and most recently worked on [EAM360](https://www.ibm.com/partnerplus/directory/solution/0462), an enterprise asset management app built on IBM Maximo, where I fixed code-signing failures on Jenkins build agents, led a performance pass, and set up an AI-assisted workflow that lets iOS and Android developers contribute to both codebases. I work closely with clients from understanding the problem through to release, and have migrated 30+ projects from Objective-C to Swift and UIKit to SwiftUI. Comfortable picking up a new stack when the problem calls for it."
+    skills:
+      - label: CI/CD & Build
+        details: Jenkins, Xcode Cloud, GitHub Actions, xcodebuild, Tuist, SPM, CocoaPods, Docker
+      - label: Signing & Release
+        details: iOS and macOS code signing, Apple Development and Distribution certificates, provisioning profiles, app extensions and multi-target apps, certificate expiry checks, App Store Connect, TestFlight
+      - label: Testing & Quality
+        details: Unit testing, UI testing (XCTest, Swift Testing), snapshot testing, Android unit and UI tests, flutter_test, SwiftLint, Instruments
+      - label: Languages & Scripting
+        details: Swift, Objective-C, Kotlin, Dart, Python, Bash, JavaScript, TypeScript
+      - label: Frameworks
+        details: SwiftUI, UIKit, Core Data, ARKit, Flutter
+      - label: Architecture & Performance
+        details: MVVM, MVC, modular Swift packages, Swift 6, Instruments
+      - label: Backend & Cloud
+        details: REST APIs, server-side Swift (Vapor), Firebase, AWS (DynamoDB, S3), Azure
+      - label: Ways of Working
+        details: Agile/Scrum, mentoring, technical interviewing
+      - label: AI Engineering
+        details: Claude Code, MCP, subagents, Superpowers skills, Graphify knowledge graphs
+    experience:
+      - company: Tarka Labs (Sedin group)
+        position: Senior Technical Consultant
+        location: Remote
+        start_date: 2022-12
+        end_date: present
+        highlights:
+          - Consultant on EAM360, ARK, Flash, GAEA Global, Grace, and the Tarka UI Kit.
+          - Worked on the EAM360 Jenkins pipelines for iOS PR builds and unit test runs, and diagnosed code-signing failures on the build agents.
+          - Contributed to a web app for virtual jewellery try-on, and built an open-source [QR code generator](https://github.com/tarkalabs/QRCodeGenerator).
+          - Wrote for the [Tarka Labs blog](https://blog.tarkalabs.com/) on Kotlin Multiplatform, VPN detection on iOS and Android, and iOS developer tooling.
+      - company: Swiftify
+        position: Software Engineer
+        start_date: 2018-12
+        end_date: 2022-12
+        highlights:
+          - Built and maintained the Swiftify for Xcode Mac app, its AppCode plugin, and the Storyboard to SwiftUI converter, which I launched on [Product Hunt](https://www.producthunt.com/@ibrahimh_ss_n).
+          - Worked on certificate expiry checks for Swiftify for Xcode, and containerised the converter's server-side Swift (Vapor) backend with Docker for deployment to Azure.
+          - Managed client conversion projects, moving 30+ apps from Objective-C to Swift and UIKit to SwiftUI. Wrote product docs and [Swiftify blog](https://blog.swiftify.com/) articles, and handled customer support.
+      - company: RedEye Studio
+        position: Software Developer (Freelance)
+        start_date: 2019-08
+        end_date: 2021-08
+        highlights:
+          - Built and maintained a fitness app with a companion watchOS app, and helped port it to Android.
+          - Built an AR app for artists to showcase their work, including the algorithm that places artwork correctly in the environment.
+          - Built a salon app where workers manage bookings, owners manage staff, and clients book appointments.
+      - company: Recro
+        position: Software Developer
+        location: Bengaluru
+        start_date: 2019-04
+        end_date: 2019-11
+        highlights:
+          - Built an internal iOS app for business families to manage their business activities, and interviewed candidates.
+      - company: CodeToArt Technology Pvt. Ltd.
+        position: iOS Developer
+        location: Pune
+        start_date: 2017-10
+        end_date: 2019-03
+        highlights:
+          - Added features to a social app for workers, and built the chat and map screens of a dating app.
+          - Fixed networking and persistence issues in Learnbolt, an LMS built on AWS DynamoDB and S3. Interviewed and onboarded new joiners.
+      - company: Igniva Solutions
+        position: iOS Developer
+        location: Chandigarh
+        start_date: 2017-03
+        end_date: 2017-09
+        highlights:
+          - Fixed bugs in existing apps, and built the charts screen of a FinTech app using the Yodlee APIs.
+      - company: Capanicus
+        position: iOS Developer
+        location: Mohali
+        start_date: 2016-04
+        end_date: 2017-03
+        highlights:
+          - Rewrote an Objective-C app in Swift 2.2, then migrated it to Swift 3. Maintained native VoIP and chat apps and made design changes.
+    projects:
+      - name: "[EAM360 Technician App](https://apps.apple.com/us/app/technician-eam360/id1076817566)"
+        start_date: 2024-02
+        end_date: 2026-11
+        summary: "Field-service app built on IBM Maximo, iOS and Android, with multiple targets and an app extension. 180+ merged PRs across 5 repos. Live on the [App Store](https://apps.apple.com/us/app/technician-eam360/id1076817566) and [Google Play](https://play.google.com/store/apps/details?id=com.eam360.maximomobile.technician)."
+        highlights:
+          - "Worked on the Jenkins pipelines for PR builds, unit test runs, and xcodebuild archive steps. Diagnosed and fixed code-signing failures on Jenkins build agents (keychain access and app extension signing)."
+          - "Moved to iOS 17, Swift 6, @Observable, and SPM. Prototyped a Tuist setup that builds only the targets needed."
+          - "Led a performance pass that cut CSV master-data parsing from 40 to 5 minutes in timed runs. Traced vague customer reports with Instruments and Claude Code trace-analysis skills, and fixed main-thread work, O(n²) lookups, memory leaks, and crashes."
+          - "Hardened the iOS app to pass a security audit with jailbreak detection, storage wiping, and pre-launch checks in main.m that start a separate, minimal AppDelegate on compromised devices."
+          - "Set up an AI-assisted workflow (Claude Code, Superpowers skills, Graphify knowledge graphs, MCP for Redmine, XcodeBuildMCP, and Sosumi) that lets iOS and Android developers work on both apps. Mentored the team and gave tech talks on it."
+          - "Used the workflow to ship Swap Asset on Android in Kotlin, with unit and UI tests."
+          - "Built thermal-aware mode, offline sync with auto-retry and Maximo session refresh, and rich text and attachment editing on iOS."
+      - name: Swiftify
+        start_date: 2018-12
+        end_date: 2022-12
+        summary: "Objective-C to Swift conversion tools for macOS, Xcode, JetBrains AppCode, and the web. [Swiftify for Xcode](https://apps.apple.com/in/story/id1437719440) was featured by Apple on the Mac App Store."
+        highlights:
+          - "Converted around 30 client projects from Objective-C to Swift, from scoping and automated conversion through manual clean-up, testing, and handover."
+          - "[Swiftify for Xcode](https://apps.apple.com/us/app/swiftify-for-xcode/id1183412116?mt=12): macOS app with Xcode and Finder extensions, a CLI, and an offline enterprise edition. Worked on its certificate expiry checks."
+          - "[AppCode plugin](https://plugins.jetbrains.com/plugin/9701-swiftify): brought Swiftify's conversion into JetBrains AppCode, with actions in the Tools menu and configurable shortcuts."
+          - "[Storyboard to SwiftUI converter](https://swiftify.com/converter/storyboard2swiftui/): turns storyboards and XIBs into SwiftUI code. Built in server-side Swift with Vapor, containerised with Docker, and deployed on Azure."
+      - name: "[ARK](https://apps.apple.com/us/app/ark/id6578449302)"
+        start_date: 2024-07
+        end_date: 2024-12
+        summary: "[Blockchain IP-protection app](https://apps.apple.com/us/app/ark/id6578449302) (Flutter and React), the subject of a [Harvard Business School case study](https://www.hbs.edu/faculty/Pages/item.aspx?num=67972)."
+        highlights:
+          - "Stabilised the mobile and web apps, built chained animations, and met an App Store deadline for a client demo at Harvard."
+      - name: Tarka UI Kit
+        start_date: 2023-05
+        end_date: present
+        highlights:
+          - "Built a shared design system of modular, reusable UI components, including TUITooltip, with snapshot tests and documentation, working closely with design and engineering."
+          - "Top contributor to the open-source [Flutter version](https://github.com/tarkalabs/tarka-ui-kit-flutter) (33 merged PRs): dark theme, date and file pickers, overlay menus, navigation rows, and attachment upload."
+      - name: Digital Twin App (GAEA Global)
+        start_date: 2024-02
+        end_date: 2024-05
+        highlights:
+          - "Built an iPhone app that keeps a live digital twin of a booth up to date, using Ultra-Wideband to measure the distance between iPhones in real time with centimetre-level accuracy."
+      - name: "[Grace Online Supermarket](https://apps.apple.com/in/app/grace-online-supermarket/id1546482342)"
+        start_date: 2025-07
+        end_date: 2025-10
+        highlights:
+          - "Stabilised [Grace](https://apps.apple.com/in/app/grace-online-supermarket/id1546482342), a Flutter grocery-delivery app serving 25 stores across Chennai, by fixing crashes and reliability issues, and shipped performance and security updates with the backend team."
+      - name: "[Flash.co](https://apps.apple.com/in/app/flash-co-ai-shopping-app/id6444209029)"
+        start_date: 2023-11
+        end_date: 2024-01
+        highlights:
+          - "Fixed the bottlenecks behind slow email rendering on iOS in [Flash](https://apps.apple.com/in/app/flash-co-ai-shopping-app/id6444209029), a Flutter shopping-inbox app, and smoothed its animations."
+      - name: Side Projects
+        summary: "Three apps of my own, each taken through signing, TestFlight betas, and App Store Connect release."
+        highlights:
+          - "[Smart Cleaner+](https://apps.apple.com/us/app/smart-cleaner-free-up-space/id6770405111): SwiftUI app that finds duplicate media and contacts, with an encrypted vault, in 9 languages. Sped up scans with parallel analysis, incremental clustering, and cached video fingerprints."
+          - "[AllNotes](https://apps.apple.com/us/app/allnotes-ai-note-taker/id6639619900): AI note-taker taken from a blank project to the App Store with one other developer. Built background recording, multilingual transcription, and folders."
+          - "[Stretchlet](https://apps.apple.com/us/app/stretchlet-bend-stretching/id6469007040): SwiftUI guided-stretching app. Built guided practice, progress charts, and streak reminders, integrated Adapty paywalls, and added iPad support."
+    other live apps:
+      - "Also worked on [SuperVision+ Magnifier](https://apps.apple.com/us/app/supervision-magnifier/id691435681), [posBoss (now Bustle Till)](https://apps.apple.com/nz/app/posboss/id735754065), and [MID House of Diamonds](https://apps.apple.com/us/app/mid-house-of-diamonds-app/id1305889005)."
+    personal tech endeavours:
+      - label: Upstream
+        details: "Two merged PRs to Tuist's [XcodeProj](https://github.com/tuist/XcodeProj/pulls?q=is%3Apr+author%3AIbrahimhass+is%3Amerged) (2023) adding Data serialisation for project files. Added Swift Package Manager support to Microsoft's [fluentui-system-icons](https://github.com/microsoft/fluentui-system-icons/pull/571) (merged Apr 2023), now used in the EAM360 iOS app."
+      - label: Libraries
+        details: "Main contributor to [IHProgressHUD](https://github.com/Swiftify-Corp/IHProgressHUD) (280+ stars), a Swift progress HUD converted from SVProgressHUD with Swiftify. Also built [IHEqualizerView](https://github.com/Ibrahimhass/IHEqualizerView) (110+ stars), an audio visualiser view, and [CodeReader](https://github.com/Ibrahimhass/CodeReader) (45+ stars), a macOS app that reads code from images."
+    articles:
+      - "Articles on Swift, SwiftUI, Objective-C to Swift migration, Kotlin Multiplatform, and mobile security, published on the Tarka Labs and Swiftify blogs. Read them on [Medium](https://medium.com/@mdibrahimhassan/)."
+    certifications:
+      - label: "[Introduction to Model Context Protocol](https://verify.skilljar.com/c/z4roxfskrnmw)"
+        details: Anthropic, Issued May 2026
+      - label: "[AI Fluency Framework & Foundations](https://verify.skilljar.com/c/zs5boriti3so)"
+        details: Anthropic, Issued May 2026
+      - label: "[Introduction to Subagents](https://verify.skilljar.com/c/xqxzfisygemg)"
+        details: Anthropic, Issued May 2026
+      - label: "[Claude Code in Action](https://verify.skilljar.com/c/fj7m5kmz2rrm)"
+        details: Anthropic, Issued Apr 2026
+      - label: "[View all certifications on LinkedIn](https://www.linkedin.com/in/mdibrahimhassan/details/certifications/)"
+        details:
+    education:
+      - institution: Visvesvaraya Technological University
+        degree: B.E.
+        area: Electrical and Electronics Engineering
+        start_date: 2011
+        end_date: 2015
+    socials:
+      - label: Email
+        details: "[mdibrahimhassan@gmail.com](mailto:mdibrahimhassan@gmail.com)"
+      - label: LinkedIn
+        details: "[linkedin.com/in/mdibrahimhassan](https://www.linkedin.com/in/mdibrahimhassan/)"
+      - label: GitHub
+        details: "[github.com/Ibrahimhass](https://github.com/Ibrahimhass/)"
+      - label: Medium
+        details: "[medium.com/@mdibrahimhassan](https://medium.com/@mdibrahimhassan/)"
+      - label: StackOverflow
+        details: "[stackoverflow.com/users/5807290](https://stackoverflow.com/users/5807290/)"

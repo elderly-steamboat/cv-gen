@@ -1,0 +1,134 @@
+cv:
+  name: Md Ibrahim Hassan
+  location: "India · Open to remote & relocation (pan-India)"
+  phone: "+91 8123371683"
+  title: Senior Software Engineer
+  sections:
+    summary:
+      - Senior software engineer with 10+ years building production applications, from 0-to-1 App Store launches to performance and modernisation work. 10+ shipped apps and 30+ Objective-C to Swift and UIKit to SwiftUI conversions, plus AI-assisted engineering workflows.
+    skills:
+      - label: Languages
+        details: Swift, Objective-C, Kotlin, Dart, JavaScript, TypeScript
+      - label: Frameworks
+        details: SwiftUI, UIKit, Combine, ARKit, Core Data, Realm, Flutter
+      - label: Performance
+        details: Instruments (Time Profiler, Allocations, Leaks)
+      - label: Tooling & CI
+        details: Xcode Cloud, GitHub Actions, Firebase, Tuist, Swift Package Manager, CocoaPods, SwiftLint
+      - label: Testing
+        details: XCTest, Swift Testing, snapshot testing, flutter_test
+      - label: AI Engineering
+        details: Claude Code, MCP, subagents, Superpowers skills, Graphify knowledge graphs
+    experience:
+      - company: Tarka Labs (Sedin group)
+        position: Senior Technical Consultant
+        location: Remote
+        start_date: 2022-12
+        end_date: present
+        highlights:
+          - "**[EAM360 Technician App](https://apps.apple.com/us/app/technician-eam360/id1076817566) (iOS and Android, Oct 2025 – present):** live on the [App Store](https://apps.apple.com/us/app/technician-eam360/id1076817566) and [Google Play](https://play.google.com/store/apps/details?id=com.eam360.maximomobile.technician)."
+          - Built thermal-aware behaviour. When the device runs hot, the app reduces networking, pauses background sync, and falls back to local data, with warning banners and a user override.
+          - Led a performance pass with Instruments. Moved parsing, file I/O, and logging off the main thread, replaced O(n²) lookups, fixed memory and timer leaks, and replaced the CSV reader to speed up master-data sync.
+          - Made offline sync more resilient with automatic retry of failed transactions on trusted networks, exportable logs of deleted transactions, and Maximo session refresh. Added jailbreak detection.
+          - Designed a cross-platform AI workflow with Claude Code, Superpowers skills, and Graphify knowledge graphs. Features are planned and built on one platform, then the plan is adapted to the other codebase's AST and the feature is ported. Used it to ship Swap Asset on Android in Kotlin (13 PRs with unit and UI tests). Cut agent token usage by having agents read only the lines Graphify points to.
+          - Modernised the codebase by migrating to @Observable, moving to iOS 17 and Swift 6 networking, replacing CocoaPods with SPM, and building config-driven forms for work orders, service requests, and meter readings.
+          - "**Earlier engagements:** migrated EAM360's Xcode project to Tuist, so it no longer had to be checked into Git, to cut build times (2024). Met an App Store deadline for [ARK](https://apps.apple.com/us/app/ark/id6578449302), a Flutter and React IP-protection app, ahead of a client demo at Harvard. Fixed email-rendering performance in [Flash.co](https://apps.apple.com/in/app/flash-co-ai-shopping-app/id6444209029) (Flutter). Built a UWB-based digital-twin iPhone app for GAEA Global with centimetre-level accuracy. Stabilised [Grace Online Supermarket](https://apps.apple.com/in/app/grace-online-supermarket/id1546482342), a Flutter grocery-delivery app serving 25 stores across Chennai. Built the Tarka UI Kit with snapshot tests, AR apps for real-estate clients, a virtual jewellery try-on web app, and an open-source [QR code generator](https://github.com/tarkalabs/QRCodeGenerator)."
+          - Wrote for the [Tarka Labs blog](https://blog.tarkalabs.com/) on Kotlin Multiplatform, VPN detection on iOS and Android, and iOS developer tooling.
+      - company: Patagonia Capital LLC
+        position: iOS Engineer (Freelance)
+        location: Remote
+        start_date: 2023-09
+        end_date: 2026-07
+        highlights:
+          - "**[Smart Cleaner+](https://apps.apple.com/us/app/smart-cleaner-free-up-space/id6770405111) (2026):** made the photo-library scan much faster with parallel analysis, incremental clustering, and cached video fingerprints. Hardened the encrypted vault and ran a Human Interface Guidelines audit. The app is localised into 9 languages."
+          - "**[AllNotes](https://apps.apple.com/us/app/allnotes-ai-note-taker/id6639619900) (2024–2025):** took an AI note-taking app from a blank project to the App Store with one other developer. Built background audio recording, multilingual transcription, and folder organisation."
+          - "**[Stretchlet](https://apps.apple.com/us/app/stretchlet-bend-stretching/id6469007040) (2023–2024):** built the core SwiftUI app, including guided practice, progress charts, and streak reminders. Integrated Adapty paywalls and free trials, led the home screen redesign, and added iPad support."
+      - company: Swiftify
+        position: Software Engineer
+        start_date: 2018-12
+        end_date: present
+        highlights:
+          - Maintain [Swiftify for Xcode](https://apps.apple.com/us/app/swiftify-for-xcode/id1183412116?mt=12), a macOS app featured on the Mac App Store, with Xcode and Finder extensions and a CLI. Built an offline enterprise edition that packages the C# backend as a self-contained executable, worked on the C# Objective-C to Swift converter, and maintained the AppCode plugin.
+          - Built the [Storyboard to SwiftUI converter](https://swiftify.com/converter/storyboard2swiftui/) from scratch in server-side Swift and deployed it to Azure.
+          - Converted 30+ production apps from Objective-C to Swift and from UIKit to SwiftUI, including Bluetooth-sensor, OpenCV, and enterprise apps, all delivered successfully.
+          - Handled customer support tickets and wrote product documentation. Worked with the CEO on marketing, including articles for the [Swiftify blog](https://blog.swiftify.com/), newsletters, and social media.
+      - company: RedEye Studio
+        position: Software Developer (Freelance)
+        start_date: 2019-08
+        end_date: 2021-08
+        highlights:
+          - Built a fitness app with a companion watchOS app (and helped port it to Android), an AR app for artists to place their artwork in real spaces, and a salon booking app.
+      - company: Recro
+        position: Software Developer
+        location: Bengaluru
+        start_date: 2019-04
+        end_date: 2019-11
+        highlights:
+          - Built an internal iOS app for business families to manage their business activities, and interviewed candidates.
+      - company: CodeToArt Technology Pvt. Ltd.
+        position: iOS Developer
+        location: Pune
+        start_date: 2017-10
+        end_date: 2019-03
+        highlights:
+          - Added features to a social app for workers, an event management application, and fixed networking and persistence in Learnbolt (AWS DynamoDB and S3). Interviewed and onboarded new joiners.
+      - company: Igniva Solutions
+        position: iOS Developer
+        location: Chandigarh
+        start_date: 2017-03
+        end_date: 2017-09
+        highlights:
+          - Fixed bugs in existing apps, and built the charts screen of a FinTech app using Yodlee APIs.
+      - company: Capanicus
+        position: iOS Developer
+        location: Mohali
+        start_date: 2016-04
+        end_date: 2017-03
+        highlights:
+          - Rewrote an Objective-C app in Swift 2.2, then migrated it to Swift 3. Maintained VoIP and chat apps.
+    other live apps:
+      - "Also worked on [SuperVision+ Magnifier](https://apps.apple.com/us/app/supervision-magnifier/id691435681), [posBoss (now Bustle Till)](https://apps.apple.com/nz/app/posboss/id735754065), and [MID House of Diamonds](https://apps.apple.com/us/app/mid-house-of-diamonds-app/id1305889005)."
+    certifications:
+      - label: "[Introduction to Model Context Protocol](https://verify.skilljar.com/c/z4roxfskrnmw)"
+        details: Anthropic, Issued May 2026
+      - label: "[AI Fluency Framework & Foundations](https://verify.skilljar.com/c/zs5boriti3so)"
+        details: Anthropic, Issued May 2026
+      - label: "[Introduction to Subagents](https://verify.skilljar.com/c/xqxzfisygemg)"
+        details: Anthropic, Issued May 2026
+      - label: "[Claude Code in Action](https://verify.skilljar.com/c/fj7m5kmz2rrm)"
+        details: Anthropic, Issued Apr 2026
+      - label: "[Sedin AI Security Policy](https://sedin.pravaha.academy/certificate/7a2f3abd-4b4c-4246-a11f-82f2776fa1fe)"
+        details: Sedin Technologies, Issued Jul 2026
+      - label: "[Flutter & Dart - The Complete Guide](https://www.udemy.com/certificate/UC-92b88b20-cb55-49b9-90a4-ebe6a901b3d4/)"
+        details: Udemy, Issued Jun 2023
+      - label: "[Toward the Future of iOS Development with Swift](https://www.coursera.org/account/accomplishments/verify/58MF6ZBZ6NNS)"
+        details: Coursera, Issued Apr 2017
+      - label: More on Coursera
+        details: "[Swift](https://www.coursera.org/account/accomplishments/verify/RV8HVF4595FB), [iOS UI Design](https://www.coursera.org/account/accomplishments/verify/JQMDH2LZ4HPH), [iOS Networking & Security](https://www.coursera.org/account/accomplishments/verify/8KCS5SU7QL5N), [Objective-C](https://www.coursera.org/account/accomplishments/verify/UVVTBM9UJ82R), [Games, Sensors & Media](https://www.coursera.org/account/accomplishments/verify/HLV8Q6QB55FC), [Rails](https://www.coursera.org/account/accomplishments/verify/3EJPQMKB64E5), [Python](https://www.coursera.org/account/accomplishments/verify/E2HLKLX5MXGF)"
+      - label: freeCodeCamp
+        details: "[Responsive Web Design](https://www.freecodecamp.org/certification/ibrahimhass/responsive-web-design), [JavaScript Algorithms and Data Structures](https://www.freecodecamp.org/certification/ibrahimhass/javascript-algorithms-and-data-structures), [Front End Development Libraries](https://www.freecodecamp.org/certification/ibrahimhass/front-end-development-libraries), [Front End Development](https://www.freecodecamp.org/certification/ibrahimhass/legacy-front-end)"
+      - label: "[View all certifications on LinkedIn](https://www.linkedin.com/in/mdibrahimhassan/details/certifications/)"
+    personal tech endeavours:
+      - label: Blog
+        details: "Write technical articles on [Medium](https://medium.com/@mdibrahimhassan) for the [Tarka Labs](https://blog.tarkalabs.com/) and [Swiftify](https://blog.swiftify.com/) blogs."
+      - label: Open Source
+        details: Added Swift Package Manager support to Microsoft's [fluentui-system-icons](https://github.com/microsoft/fluentui-system-icons/pull/571) (merged Apr 2023). The Fluent icons are used in the EAM360 iOS app.
+    education:
+      - institution: Visvesvaraya Technological University
+        degree: B.E.
+        area: Electrical and Electronics Engineering
+        start_date: 2011
+        end_date: 2015
+    socials:
+      - label: Email
+        details: "[mdibrahimhassan@gmail.com](mailto:mdibrahimhassan@gmail.com)"
+      - label: LinkedIn
+        details: "[linkedin.com/in/mdibrahimhassan](https://www.linkedin.com/in/mdibrahimhassan/)"
+      - label: GitHub
+        details: "[github.com/Ibrahimhass](https://github.com/Ibrahimhass/)"
+      - label: Medium
+        details: "[medium.com/@mdibrahimhassan](https://medium.com/@mdibrahimhassan/)"
+      - label: X (Twitter)
+        details: "[@IbrahimH_ss_n](https://x.com/IbrahimH_ss_n)"
+      - label: StackOverflow
+        details: "[stackoverflow.com/users/5807290](https://stackoverflow.com/users/5807290/)"
